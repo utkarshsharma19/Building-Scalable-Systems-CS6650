@@ -1,0 +1,7 @@
+bin/
+.venv/
+report/build/
+terraform/.terraform/
+terraform/terraform.tfstate*
+terraform/tfplan*
+report-build/

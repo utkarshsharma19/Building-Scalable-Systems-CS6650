@@ -1,0 +1,10 @@
+{"id":0,"keys":1211,"mode":"leader","quorum_disagreements":6387,"quorum_reads":11795,"reads":17893,"replicate_applied":0,"replicate_failed_out":0,"replicate_in":0,"write_failures":0,"writes":56561}
+{"id":1,"keys":1211,"mode":"follower","quorum_disagreements":6033,"quorum_reads":11713,"reads":17772,"replicate_applied":56343,"replicate_failed_out":0,"replicate_in":56561,"write_failures":0,"writes":0}
+{"id":2,"keys":1211,"mode":"follower","quorum_disagreements":5922,"quorum_reads":11472,"reads":17416,"replicate_applied":56104,"replicate_failed_out":0,"replicate_in":56561,"write_failures":0,"writes":0}
+{"id":3,"keys":1211,"mode":"follower","quorum_disagreements":6336,"quorum_reads":12012,"reads":18231,"replicate_applied":55912,"replicate_failed_out":0,"replicate_in":56561,"write_failures":0,"writes":0}
+{"id":4,"keys":1211,"mode":"follower","quorum_disagreements":6714,"quorum_reads":12239,"reads":18564,"replicate_applied":55696,"replicate_failed_out":0,"replicate_in":56561,"write_failures":0,"writes":0}
+{"id":0,"keys":400,"mode":"leaderless","quorum_disagreements":0,"quorum_reads":0,"reads":5898,"replicate_applied":7638,"replicate_failed_out":0,"replicate_in":14918,"write_failures":0,"writes":3637}
+{"id":1,"keys":400,"mode":"leaderless","quorum_disagreements":0,"quorum_reads":0,"reads":5854,"replicate_applied":7314,"replicate_failed_out":0,"replicate_in":14812,"write_failures":0,"writes":3743}
+{"id":2,"keys":400,"mode":"leaderless","quorum_disagreements":0,"quorum_reads":0,"reads":5733,"replicate_applied":7432,"replicate_failed_out":0,"replicate_in":14944,"write_failures":0,"writes":3611}
+{"id":3,"keys":400,"mode":"leaderless","quorum_disagreements":0,"quorum_reads":0,"reads":6005,"replicate_applied":7221,"replicate_failed_out":0,"replicate_in":14725,"write_failures":0,"writes":3830}
+{"id":4,"keys":400,"mode":"leaderless","quorum_disagreements":0,"quorum_reads":0,"reads":6120,"replicate_applied":7430,"replicate_failed_out":0,"replicate_in":14821,"write_failures":0,"writes":3734}

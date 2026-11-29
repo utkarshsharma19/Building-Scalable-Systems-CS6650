@@ -1,0 +1,31 @@
+# Leaderless database, N=5, W=N=5, R=1. Any node accepts reads and writes; the node that receives a
+# write is its Write Coordinator and replicates it to the other four (in PEERS order).
+# Start: docker compose -f docker-compose.leaderless.yml up -d --build
+name: hw10-ll
+
+x-node: &node
+  build: ./src
+  image: hw10-kvnode
+  restart: unless-stopped
+
+services:
+  node0:
+    <<: *node
+    environment: { MODE: leaderless, NODE_ID: "0", W: "5", R: "1", PEERS: "node1:8080,node2:8080,node3:8080,node4:8080" }
+    ports: ["8091:8080"]
+  node1:
+    <<: *node
+    environment: { MODE: leaderless, NODE_ID: "1", W: "5", R: "1", PEERS: "node2:8080,node3:8080,node4:8080,node0:8080" }
+    ports: ["8092:8080"]
+  node2:
+    <<: *node
+    environment: { MODE: leaderless, NODE_ID: "2", W: "5", R: "1", PEERS: "node3:8080,node4:8080,node0:8080,node1:8080" }
+    ports: ["8093:8080"]
+  node3:
+    <<: *node
+    environment: { MODE: leaderless, NODE_ID: "3", W: "5", R: "1", PEERS: "node4:8080,node0:8080,node1:8080,node2:8080" }
+    ports: ["8094:8080"]
+  node4:
+    <<: *node
+    environment: { MODE: leaderless, NODE_ID: "4", W: "5", R: "1", PEERS: "node0:8080,node1:8080,node2:8080,node3:8080" }
+    ports: ["8095:8080"]

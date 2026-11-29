@@ -1,0 +1,49 @@
+2026/11/29 18:02:11 lf-W5R1-w01: preloading 100 keys
+2026/11/29 18:02:14 lf-W5R1-w01: 200 req/s for 1m0s, 1% writes, W=5 R=1
+2026/11/29 18:03:14 lf-W5R1-w01: waiting for in-flight requests
+2026/11/29 18:03:14 lf-W5R1-w10: preloading 100 keys
+2026/11/29 18:03:18 lf-W5R1-w10: 200 req/s for 1m0s, 10% writes, W=5 R=1
+2026/11/29 18:04:18 lf-W5R1-w10: waiting for in-flight requests
+2026/11/29 18:04:19 lf-W5R1-w50: preloading 100 keys
+2026/11/29 18:04:23 lf-W5R1-w50: 200 req/s for 1m0s, 50% writes, W=5 R=1
+2026/11/29 18:05:23 lf-W5R1-w50: waiting for in-flight requests
+2026/11/29 18:05:24 lf-W5R1-w90: preloading 100 keys
+2026/11/29 18:05:28 lf-W5R1-w90: 200 req/s for 1m0s, 90% writes, W=5 R=1
+2026/11/29 18:06:28 lf-W5R1-w90: waiting for in-flight requests
+2026/11/29 18:06:29 lf-W1R5-w01: preloading 100 keys
+2026/11/29 18:06:31 lf-W1R5-w01: 200 req/s for 1m0s, 1% writes, W=1 R=5
+2026/11/29 18:07:31 lf-W1R5-w01: waiting for in-flight requests
+2026/11/29 18:07:31 lf-W1R5-w10: preloading 100 keys
+2026/11/29 18:07:33 lf-W1R5-w10: 200 req/s for 1m0s, 10% writes, W=1 R=5
+2026/11/29 18:08:33 lf-W1R5-w10: waiting for in-flight requests
+2026/11/29 18:08:33 lf-W1R5-w50: preloading 100 keys
+2026/11/29 18:08:35 lf-W1R5-w50: 200 req/s for 1m0s, 50% writes, W=1 R=5
+2026/11/29 18:09:35 lf-W1R5-w50: waiting for in-flight requests
+2026/11/29 18:09:35 lf-W1R5-w90: preloading 100 keys
+2026/11/29 18:09:37 lf-W1R5-w90: 200 req/s for 1m0s, 90% writes, W=1 R=5
+2026/11/29 18:10:37 lf-W1R5-w90: waiting for in-flight requests
+2026/11/29 18:10:38 lf-W3R3-w01: preloading 100 keys
+2026/11/29 18:10:40 lf-W3R3-w01: 200 req/s for 1m0s, 1% writes, W=3 R=3
+2026/11/29 18:11:40 lf-W3R3-w01: waiting for in-flight requests
+2026/11/29 18:11:40 lf-W3R3-w10: preloading 100 keys
+2026/11/29 18:11:43 lf-W3R3-w10: 200 req/s for 1m0s, 10% writes, W=3 R=3
+2026/11/29 18:12:43 lf-W3R3-w10: waiting for in-flight requests
+2026/11/29 18:12:44 lf-W3R3-w50: preloading 100 keys
+2026/11/29 18:12:46 lf-W3R3-w50: 200 req/s for 1m0s, 50% writes, W=3 R=3
+2026/11/29 18:13:46 lf-W3R3-w50: waiting for in-flight requests
+2026/11/29 18:13:47 lf-W3R3-w90: preloading 100 keys
+2026/11/29 18:13:50 lf-W3R3-w90: 200 req/s for 1m0s, 90% writes, W=3 R=3
+2026/11/29 18:14:50 lf-W3R3-w90: waiting for in-flight requests
+2026/11/29 18:14:50 ll-W5R1-w01: preloading 100 keys
+2026/11/29 18:14:54 ll-W5R1-w01: 200 req/s for 1m0s, 1% writes, W=5 R=1
+2026/11/29 18:15:54 ll-W5R1-w01: waiting for in-flight requests
+2026/11/29 18:15:55 ll-W5R1-w10: preloading 100 keys
+2026/11/29 18:15:58 ll-W5R1-w10: 200 req/s for 1m0s, 10% writes, W=5 R=1
+2026/11/29 18:16:58 ll-W5R1-w10: waiting for in-flight requests
+2026/11/29 18:16:59 ll-W5R1-w50: preloading 100 keys
+2026/11/29 18:17:03 ll-W5R1-w50: 200 req/s for 1m0s, 50% writes, W=5 R=1
+2026/11/29 18:18:03 ll-W5R1-w50: waiting for in-flight requests
+2026/11/29 18:18:04 ll-W5R1-w90: preloading 100 keys
+2026/11/29 18:18:07 ll-W5R1-w90: 200 req/s for 1m0s, 90% writes, W=5 R=1
+2026/11/29 18:19:07 ll-W5R1-w90: waiting for in-flight requests
+done

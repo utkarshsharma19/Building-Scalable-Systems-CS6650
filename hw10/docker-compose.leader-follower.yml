@@ -1,0 +1,38 @@
+# Leader-Follower database, N=5: one Leader + four Followers on one Docker network.
+# Discoverability: every container is told the service names of the others in PEERS/LEADER.
+# The Leader replicates to Followers in PEERS order (follower1 first, follower4 last).
+# Start: docker compose -f docker-compose.leader-follower.yml up -d --build
+# Configure: curl -X POST localhost:8081/config -d '{"w":3,"r":3}'
+name: hw10-lf
+
+x-node: &node
+  build: ./src
+  image: hw10-kvnode
+  restart: unless-stopped
+
+services:
+  leader:
+    <<: *node
+    environment: { MODE: leader, NODE_ID: "0", W: "5", R: "1",
+                   PEERS: "follower1:8080,follower2:8080,follower3:8080,follower4:8080" }
+    ports: ["8081:8080"]
+  follower1:
+    <<: *node
+    environment: { MODE: follower, NODE_ID: "1", LEADER: "leader:8080", W: "5", R: "1",
+                   PEERS: "leader:8080,follower2:8080,follower3:8080,follower4:8080" }
+    ports: ["8082:8080"]
+  follower2:
+    <<: *node
+    environment: { MODE: follower, NODE_ID: "2", LEADER: "leader:8080", W: "5", R: "1",
+                   PEERS: "leader:8080,follower1:8080,follower3:8080,follower4:8080" }
+    ports: ["8083:8080"]
+  follower3:
+    <<: *node
+    environment: { MODE: follower, NODE_ID: "3", LEADER: "leader:8080", W: "5", R: "1",
+                   PEERS: "leader:8080,follower1:8080,follower2:8080,follower4:8080" }
+    ports: ["8084:8080"]
+  follower4:
+    <<: *node
+    environment: { MODE: follower, NODE_ID: "4", LEADER: "leader:8080", W: "5", R: "1",
+                   PEERS: "leader:8080,follower1:8080,follower2:8080,follower3:8080" }
+    ports: ["8085:8080"]
