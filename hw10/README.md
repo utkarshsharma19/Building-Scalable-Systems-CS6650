@@ -105,7 +105,3 @@ terraform destroy
 
 Each node is its own ECS service (1 Fargate task) registered in Cloud Map as `leader.hw10.local`, `follower1.hw10.local`, ... `node4.hw10.local`; `PEERS` uses those names. 10 tasks at 0.25 vCPU cost about $0.10/hour.
 
-## AI use
-
-I used Claude (Claude Code) to help write the Go code, tests, Terraform, load tester, chart script and the first draft of the report.
-I reviewed and ran all of it, and I can explain every part (see the notes above).
