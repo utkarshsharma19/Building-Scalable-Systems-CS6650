@@ -189,3 +189,7 @@ How it connects to things from this course:
 - **No coordination and no preprocessing.** TurboQuant does not depend on the data, so each vector can be compressed the moment it arrives, with no training pass and no index rebuild ("near-zero preprocessing time" for vector search). That is the same reason stateless services scale out easily: nothing has to be agreed on first. It matters for our final project's photo search too, where new vectors arrive all the time.
 - **Trade exactness for scale, but bound the error.** Like choosing W and R, TurboQuant chooses how much error to accept (3.5 bits had no loss; 2.5 bits a little) in exchange for speed and memory. Its residual step is like a quorum read here: a cheap main path, plus a small step that corrects the result so the answer is still right on average.
 
+
+## 8. AI use
+
+AI helped me write efficient code with proper design principles.
