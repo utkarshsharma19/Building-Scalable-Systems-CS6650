@@ -1,0 +1,10 @@
+=== RUN   TestLeaderlessInconsistencyWindow
+    leaderless_test.go:68: round 0: coordinator node 2, 101 stale gets during the window
+    leaderless_test.go:68: round 1: coordinator node 3, 102 stale gets during the window
+    leaderless_test.go:68: round 2: coordinator node 1, 104 stale gets during the window
+    leaderless_test.go:68: round 3: coordinator node 3, 102 stale gets during the window
+    leaderless_test.go:68: round 4: coordinator node 4, 102 stale gets during the window
+--- PASS: TestLeaderlessInconsistencyWindow (12.21s)
+=== RUN   TestLeaderlessConcurrentWritersConverge
+--- PASS: TestLeaderlessConcurrentWritersConverge (1.51s)
+PASS

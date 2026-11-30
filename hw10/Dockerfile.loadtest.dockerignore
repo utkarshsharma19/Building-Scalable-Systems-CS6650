@@ -1,0 +1,6 @@
+**
+!src/go.mod
+!src/cmd/**
+!src/internal/**
+!scripts/run-all.sh
+!scripts/aws-loadtest-entry.sh

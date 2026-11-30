@@ -23,7 +23,8 @@ client --get--> any node (R copies, newest wins)
 | `src/Dockerfile` | image for every node |
 | `docker-compose.leader-follower.yml` | Leader + 4 Followers on ports 8081-8085 |
 | `docker-compose.leaderless.yml` | 5 Leaderless nodes on ports 8091-8095 |
-| `terraform/` | AWS deploy: ECS Fargate, one service per node, Cloud Map DNS for discovery |
+| `terraform/` | AWS deploy: ECS Fargate, one service per node, Cloud Map DNS for discovery, in-VPC load-test task |
+| `results-aws/`, `screenshots/` | the AWS run: per-request CSVs, test logs, CloudWatch graphs, ECS / Cloud Map / log images |
 | `scripts/run-all.sh` | the full load-test matrix (4 databases x 4 read/write ratios) |
 | `scripts/make_charts.py` | charts + summary table from the results |
 | `results/` | per-request CSVs (`*.csv.gz`), `summary.jsonl`, test logs, node stats |
@@ -93,18 +94,22 @@ python3 -m venv .venv && .venv/bin/pip install matplotlib numpy markdown
 .venv/bin/python scripts/make_charts.py         # charts/ + results/summary-table.md
 ```
 
-## Deploy on AWS
+## Deploy on AWS (done on 2026-11-30, results in `results-aws/`, screenshots in `screenshots/`)
 
 ```bash
-cd terraform && cp terraform.tfvars.example terraform.tfvars   # set client_cidr (and LabRole if Learner Lab)
-terraform init && terraform apply
-$(terraform output -raw node_urls_command)                    # prints node URLs and -nodes lists
-../bin/loadtest -db lf -nodes <lf nodes list> -config 3,3 -writes 0.5
-terraform destroy
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars   # set client_cidr (and LabRole if Learner Lab)
+scripts/tf.sh init && scripts/tf.sh apply      # 10 node services + the load-test task definition + S3 bucket
+scripts/aws-node-urls.sh hw10-cluster us-west-2 hw8   # public URL of every node (for curl from your IP)
+scripts/aws-run-loadtest.sh hw8 us-west-2      # runs unit tests + all 16 load tests INSIDE the VPC, downloads to results-aws/
+.venv/bin/python scripts/make_charts.py results-aws aws- "AWS"
+.venv/bin/python scripts/aws_evidence.py <start> <end> hw8 us-west-2   # CloudWatch graphs + ECS/Cloud Map/log images (run before destroy)
+scripts/tf.sh destroy
 ```
 
-Each node is its own ECS service (1 Fargate task) registered in Cloud Map as `leader.hw10.local`, `follower1.hw10.local`, ... `node4.hw10.local`; `PEERS` uses those names. 10 tasks at 0.25 vCPU cost about $0.10/hour.
-
+- Each node is its own ECS service (1 Fargate task, 0.25 vCPU / 512 MB, ARM64) registered in Cloud Map as `leader.hw10.local`, `follower1.hw10.local`, ... `node4.hw10.local`. `PEERS` uses those names.
+- The load tester runs as a one-off Fargate task in the same VPC (`terraform/loadtest.tf`, `Dockerfile.loadtest`), so results don't include the ~75 ms internet round trip from a laptop. It uploads results to S3.
+- `scripts/tf.sh` keeps `.terraform` and the state in `~/code/hw10-terraform/`, outside this iCloud-synced folder (iCloud evicted the provider binary in the middle of a run once).
+- Cost: about $0.15/hour for the 10 nodes + load tester. Always destroy afterwards.
 
 ## AI use
 

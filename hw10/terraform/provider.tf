@@ -1,4 +1,6 @@
 terraform {
+  # State path is passed at init time (scripts/tf.sh) so it lives outside iCloud-synced folders.
+  backend "local" {}
   required_providers {
     aws = {
       source  = "hashicorp/aws"

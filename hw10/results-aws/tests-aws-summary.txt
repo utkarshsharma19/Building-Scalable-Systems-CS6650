@@ -1,0 +1,2 @@
+lf tests exit 0
+ll tests exit 0

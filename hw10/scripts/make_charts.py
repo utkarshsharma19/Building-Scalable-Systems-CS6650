@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Charts and tables from results/*.csv.gz and results/summary.jsonl.
 
-usage: .venv/bin/python scripts/make_charts.py
-writes charts/*.png and results/summary-table.md
+usage: .venv/bin/python scripts/make_charts.py [results_dir] [chart_prefix] [where]
+  e.g. scripts/make_charts.py results-aws aws- "AWS"
+writes charts/<prefix>*.png and <results_dir>/summary-table.md
 """
 import csv
 import gzip
 import json
 import pathlib
+import sys
 
 import matplotlib
 
@@ -17,7 +19,10 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RES, OUT = ROOT / "results", ROOT / "charts"
+RES = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "results")
+PREFIX = sys.argv[2] if len(sys.argv) > 2 else ""
+WHERE = sys.argv[3] if len(sys.argv) > 3 else ""
+OUT = ROOT / "charts"
 OUT.mkdir(exist_ok=True)
 
 DBS = [  # (label prefix, legend name, color) - fixed categorical order
@@ -109,9 +114,9 @@ def per_ratio_figure(ratio, title, data):
         ax.set_xlim(0.5, 150000)
     handles = [matplotlib.lines.Line2D([], [], color=c, lw=2) for _, _, c in DBS]
     fig.legend(handles, [n for _, n, _ in DBS], ncol=4, fontsize=8.5, loc="upper right", bbox_to_anchor=(0.995, 0.995))
-    fig.suptitle(f"Latency and read-after-write gap - {title}", fontsize=11.5, color=TEXT, x=0.01, ha="left")
+    fig.suptitle(f"{WHERE + ': ' if WHERE else ''}Latency and read-after-write gap - {title}", fontsize=11.5, color=TEXT, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.97))
-    fig.savefig(OUT / f"latency-{ratio}.png", dpi=170)
+    fig.savefig(OUT / f"{PREFIX}latency-{ratio}.png", dpi=170)
     plt.close(fig)
 
 
@@ -138,11 +143,11 @@ def stale_chart(S):
             ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.4, f"{v:.1f}", ha="center", fontsize=7, color=TEXT)
     ax.set_xticks(x, [t for _, t in RATIOS])
     ax.set_ylabel("stale reads, % of all reads")
-    ax.set_title("Stale reads (older than a version the client had already seen)", fontsize=10, loc="left", color=TEXT)
+    ax.set_title(f"{WHERE + ': ' if WHERE else ''}Stale reads (older than a version the client had already seen)", fontsize=10, loc="left", color=TEXT)
     ax.legend(fontsize=7.5, ncol=4, loc="upper left")
     ax.set_ylim(0, max(5, ax.get_ylim()[1] * 1.15))
     fig.tight_layout()
-    fig.savefig(OUT / "stale-reads.png", dpi=170)
+    fig.savefig(OUT / f"{PREFIX}stale-reads.png", dpi=170)
     plt.close(fig)
 
 
@@ -160,7 +165,7 @@ def pct_chart(S, op, fname, title):
         ax.set_title(f"{title} {q.lower()}", fontsize=10, loc="left", color=TEXT)
     axes[0].legend(fontsize=7, loc="upper left")
     fig.tight_layout()
-    fig.savefig(OUT / fname, dpi=170)
+    fig.savefig(OUT / (PREFIX + fname), dpi=170)
     plt.close(fig)
 
 

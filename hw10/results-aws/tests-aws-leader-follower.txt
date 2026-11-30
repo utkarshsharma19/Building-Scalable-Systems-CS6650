@@ -1,0 +1,44 @@
+=== RUN   TestLeaderFollowerConsistency
+=== RUN   TestLeaderFollowerConsistency/W5R1
+=== RUN   TestLeaderFollowerConsistency/W1R5
+=== RUN   TestLeaderFollowerConsistency/W3R3
+--- PASS: TestLeaderFollowerConsistency (12.50s)
+    --- PASS: TestLeaderFollowerConsistency/W5R1 (7.29s)
+    --- PASS: TestLeaderFollowerConsistency/W1R5 (0.81s)
+    --- PASS: TestLeaderFollowerConsistency/W3R3 (4.40s)
+=== RUN   TestLeaderFollowerInconsistencyWindow
+=== RUN   TestLeaderFollowerInconsistencyWindow/W5R1
+    leaderfollower_test.go:97: W5R1: inconsistency seen through local_read in 5 of 5 writes
+=== RUN   TestLeaderFollowerInconsistencyWindow/W1R5
+    leaderfollower_test.go:97: W1R5: inconsistency seen through local_read in 5 of 5 writes
+=== RUN   TestLeaderFollowerInconsistencyWindow/W3R3
+    leaderfollower_test.go:97: W3R3: inconsistency seen through local_read in 5 of 5 writes
+--- PASS: TestLeaderFollowerInconsistencyWindow (32.73s)
+    --- PASS: TestLeaderFollowerInconsistencyWindow/W5R1 (12.28s)
+    --- PASS: TestLeaderFollowerInconsistencyWindow/W1R5 (10.21s)
+    --- PASS: TestLeaderFollowerInconsistencyWindow/W3R3 (10.24s)
+=== RUN   TestLeaderFollowerInconsistencyUnderLoad
+    leaderfollower_test.go:143: under load: 865 of 1656 follower local_reads were behind the Leader
+--- PASS: TestLeaderFollowerInconsistencyUnderLoad (3.66s)
+=== RUN   TestFollowerForwardsWrites
+--- PASS: TestFollowerForwardsWrites (1.21s)
+=== RUN   TestAPIValidation
+--- PASS: TestAPIValidation (1.27s)
+=== RUN   TestFollowerDown
+    leaderfollower_test.go:205: needs to stop a node; in-process only
+--- SKIP: TestFollowerDown (0.00s)
+=== RUN   TestLeaderlessInconsistencyWindow
+    leaderless_test.go:19: remote run: KV_LL_NODES not set
+--- SKIP: TestLeaderlessInconsistencyWindow (0.00s)
+=== RUN   TestLeaderlessConcurrentWritersConverge
+    leaderless_test.go:79: remote run: KV_LL_NODES not set
+--- SKIP: TestLeaderlessConcurrentWritersConverge (0.00s)
+=== RUN   TestVersionOrder
+--- PASS: TestVersionOrder (0.00s)
+=== RUN   TestApplyNeverGoesBackwards
+--- PASS: TestApplyNeverGoesBackwards (0.00s)
+=== RUN   TestNextVersionIsUniqueUnderConcurrency
+--- PASS: TestNextVersionIsUniqueUnderConcurrency (0.00s)
+=== RUN   TestLamportClockMovesPastReplicatedWrites
+--- PASS: TestLamportClockMovesPastReplicatedWrites (0.00s)
+PASS
