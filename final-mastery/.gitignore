@@ -1,0 +1,5 @@
+bin/
+terraform/.terraform/
+terraform/*.tfstate*
+*.log
+!results/*.log
