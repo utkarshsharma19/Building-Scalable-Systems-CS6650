@@ -152,4 +152,4 @@ I already have 190, so I would make the system more reliable rather than chase s
 
 **16. How did you add value over and above what Claude could do in this assignment?**
 
-So claude primarily helps me with reading huge logs from cloudwatch or promethues and grafana. It helps write boiler plate code and espesically indend the code. Claude helped me understand the logs but I give it domain knowledge and what to look at. 
+So Claude primarily helps me with reading huge logs from cloudwatch or Prometheus and grafana. It helps write boilerplate code and especially indent the code. Claude helped me understand the logs but I gave it domain knowledge and what to look at. 
