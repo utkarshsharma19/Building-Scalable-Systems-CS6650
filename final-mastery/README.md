@@ -2,7 +2,7 @@
 
 Go service for the ChaosArena Album Store contract.
 Best ChaosArena score: **190 / 190** (110 correctness + 80 load), run `20261207T005417Z_dc73abcb`.
-The report with the 16 answers is in [REPORT.md](REPORT.md).
+The report with the 16 answers is in [REPORT.md](REPORT.md) (short version to hand in) and [REPORT-DETAILED.md](REPORT-DETAILED.md) (longer version).
 
 ## Architecture
 
